@@ -26,8 +26,16 @@
 
                 <main class="min-w-0">
                     @include('components.alert')
+                    @isset($header)
+                        <div class="mb-6">
+                            {{ $header }}
+                        </div>
+                    @endisset
                     <div class="animate-fade-up">
                         @yield('content')
+                        @isset($slot)
+                            {{ $slot }}
+                        @endisset
                     </div>
                 </main>
             </div>

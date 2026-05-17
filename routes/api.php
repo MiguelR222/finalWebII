@@ -33,6 +33,8 @@ Route::middleware('auth:sanctum')
             ->name('challenges.entries.store');
         Route::get('/challenges/{challenge}/entries/{entry}', [ProgressEntryApiController::class, 'show'])
             ->name('challenges.entries.show');
+        Route::match(['put', 'patch'], '/challenges/{challenge}/entries/{entry}', [ProgressEntryApiController::class, 'update'])
+            ->name('challenges.entries.update');
         Route::delete('/challenges/{challenge}/entries/{entry}', [ProgressEntryApiController::class, 'destroy'])
             ->name('challenges.entries.destroy');
     });

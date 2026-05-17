@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\StoreProgressEntryRequest;
+use App\Http\Requests\UpdateProgressEntryRequest;
 use App\Models\Challenge;
 use App\Models\ProgressEntry;
 use Illuminate\Http\Request;
@@ -59,6 +60,22 @@ class ProgressEntryApiController extends ApiController
         }
 
         return $this->success('Progress entry loaded successfully.', $entry);
+    }
+
+    public function update(UpdateProgressEntryRequest $request, Challenge $challenge, ProgressEntry $entry)
+    {
+        $this->authorize('logProgress', $challenge);
+
+        if ($entry->challenge_id !== $challenge->id) {
+            return $this->error('Registro no encontrado para este reto.', 404);
+        }
+
+        $entry->update($request->validated());
+
+        $challenge->refreshCurrentStreak();
+        $challenge->refreshCompletionStatus();
+
+        return $this->success('Registro actualizado.', $entry->fresh());
     }
 
     public function destroy(Challenge $challenge, ProgressEntry $entry)

@@ -105,9 +105,9 @@ class Challenge extends Model
     {
         $completedDays = $this->progressEntries()->where('completed', true)->count();
 
-        if ($completedDays >= $this->target_days) {
-            $this->update(['is_completed' => true]);
-        }
+        $this->update([
+            'is_completed' => $completedDays >= $this->target_days,
+        ]);
     }
 
     // Etiquetas legibles
