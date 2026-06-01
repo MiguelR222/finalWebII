@@ -14,6 +14,7 @@
             <a href="{{ route('challenges.index') }}" class="rounded-full px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Retos</a>
             @if(auth()->user()->isAdmin())
             <a href="{{ route('admin.index') }}" class="rounded-full px-3 py-1.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50">Admin</a>
+            <a href="{{ route('admin.reports.index') }}" class="rounded-full px-3 py-1.5 text-sm font-medium text-rose-600 transition hover:bg-rose-50">Generar reportes</a>
             @endif
         </div>
 
@@ -73,6 +74,7 @@
             <a href="{{ route('challenges.create') }}" class="block rounded-xl px-3 py-2 text-slate-600 transition hover:bg-slate-100">Nuevo reto</a>
             @if(auth()->user()->isAdmin())
             <a href="{{ route('admin.index') }}" class="block rounded-xl px-3 py-2 text-rose-600 transition hover:bg-rose-50">Admin</a>
+            <a href="{{ route('admin.reports.index') }}" class="block rounded-xl px-3 py-2 text-rose-600 transition hover:bg-rose-50">Generar reportes</a>
             @endif
             <a href="{{ route('profile.edit') }}" class="block rounded-xl px-3 py-2 text-slate-600 transition hover:bg-slate-100">Perfil</a>
             <form method="POST" action="{{ route('logout') }}">

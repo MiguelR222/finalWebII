@@ -28,6 +28,10 @@
            class="flex items-center justify-between rounded-xl px-3 py-2 text-rose-600 transition hover:bg-rose-50 {{ request()->routeIs('admin.*') ? 'bg-rose-50 text-rose-700' : '' }}">
             <span>Admin</span>
         </a>
+        <a href="{{ route('admin.reports.index') }}"
+           class="flex items-center justify-between rounded-xl px-3 py-2 text-rose-600 transition hover:bg-rose-50 {{ request()->routeIs('admin.reports.*') ? 'bg-rose-50 text-rose-700' : '' }}">
+            <span>Generar reportes</span>
+        </a>
         @endif
     </div>
 

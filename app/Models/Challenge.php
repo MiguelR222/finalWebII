@@ -110,6 +110,55 @@ class Challenge extends Model
         ]);
     }
 
+    public function getStatusKeyAttribute(): string
+    {
+        if ($this->is_completed) {
+            return 'completed';
+        }
+
+        $endDate = $this->end_date;
+        $ended = $endDate && $endDate->lt(today());
+
+        if (! $ended) {
+            return 'ongoing';
+        }
+
+        $totalEntries = (int) ($this->progress_entries_count ?? $this->progressEntries()->count());
+
+        return $totalEntries === 0 ? 'abandoned' : 'failed';
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        $labels = [
+            'completed' => 'Completado',
+            'ongoing' => 'En progreso',
+            'failed' => 'Fallido',
+            'abandoned' => 'Abandonado',
+        ];
+
+        return $labels[$this->status_key] ?? 'En progreso';
+    }
+
+    public function getStatusVariantAttribute(): string
+    {
+        $variants = [
+            'completed' => 'success',
+            'ongoing' => 'info',
+            'failed' => 'danger',
+            'abandoned' => 'warning',
+        ];
+
+        return $variants[$this->status_key] ?? 'info';
+    }
+
+    public function getLastProgressDateAttribute(): ?Carbon
+    {
+        $date = $this->attributes['progress_entries_max_progress_date'] ?? null;
+
+        return $date ? Carbon::parse($date) : null;
+    }
+
     // Etiquetas legibles
     public static function categories(): array
     {
